@@ -1,3 +1,4 @@
+<img src="./public/banner.svg" alt="Sovereign-Protocol" width="100%" />
 <div align="center">
 
 # Faiz bin Suhaimi
