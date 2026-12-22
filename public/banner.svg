@@ -1,30 +1,71 @@
 <svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://w3.org">
+  <style>
+    @keyframes corePulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes ringRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes barGlow {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .pulse-core {
+      transform-origin: 0px 3px;
+      animation: corePulse 3.5s ease-in-out infinite;
+    }
+    .pulse-glow {
+      transform-origin: 220px 160px;
+      animation: corePulse 5s ease-in-out infinite;
+    }
+    .rotate-ring {
+      transform-origin: 0px 0px;
+      animation: ringRotate 36s linear infinite;
+    }
+    .blink-fast {
+      animation: statusBlink 2s ease-in-out infinite;
+    }
+    .blink-slow {
+      animation: statusBlink 3.2s ease-in-out infinite;
+    }
+    .glow-bar {
+      animation: barGlow 4s ease-in-out infinite;
+    }
+  </style>
+
   <defs>
-    <!-- Background Gradient -->
+    <!-- Obsidian & Warm Charcoal Background Gradient -->
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#05070A"/>
-      <stop offset="50%" stop-color="#0A0F18"/>
-      <stop offset="100%" stop-color="#040608"/>
+      <stop offset="0%" stop-color="#080705"/>
+      <stop offset="50%" stop-color="#110E0A"/>
+      <stop offset="100%" stop-color="#070604"/>
     </linearGradient>
 
-    <!-- Accent Glow Gradient -->
-    <linearGradient id="cyber-accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.1"/>
-      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.1"/>
+    <!-- Sovereign Gold Accent Line Gradient -->
+    <linearGradient id="gold-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#FFB800" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFB800" stop-opacity="0.1"/>
     </linearGradient>
 
-    <!-- Subtle Tech Grid Pattern -->
+    <!-- Subtle Warm Tech Grid Pattern -->
     <pattern id="tech-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#162233" stroke-width="0.75"/>
-      <circle cx="0" cy="0" r="1" fill="#00F0FF" fill-opacity="0.25"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#261F14" stroke-width="0.75"/>
+      <circle cx="0" cy="0" r="1" fill="#FFB800" fill-opacity="0.25"/>
     </pattern>
 
-    <!-- Radial Core Glow -->
+    <!-- Radial Sovereign Gold Core Glow -->
     <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.18"/>
-      <stop offset="70%" stop-color="#0066FF" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#05070A" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#B87300" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080705" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
@@ -32,49 +73,51 @@
   <rect width="1200" height="320" rx="12" fill="url(#bg-grad)"/>
   <rect width="1200" height="320" rx="12" fill="url(#tech-grid)"/>
 
-  <!-- Ambient Glow Behind Emblem -->
-  <circle cx="220" cy="160" r="150" fill="url(#core-glow)"/>
+  <!-- Ambient Breathing Glow Behind Emblem -->
+  <circle class="pulse-glow" cx="220" cy="160" r="155" fill="url(#core-glow)"/>
 
   <!-- Outer HUD Frame & Corner Brackets -->
-  <rect x="12" y="12" width="1176" height="296" rx="8" stroke="#1B2A40" stroke-width="1"/>
+  <rect x="12" y="12" width="1176" height="296" rx="8" stroke="#332818" stroke-width="1"/>
   
   <!-- Top-Left Bracket -->
-  <path d="M 12 44 L 12 12 L 44 12" stroke="#00F0FF" stroke-width="2.5"/>
+  <path d="M 12 44 L 12 12 L 44 12" stroke="#FFB800" stroke-width="2.5"/>
   <!-- Top-Right Bracket -->
-  <path d="M 1156 12 L 1188 12 L 1188 44" stroke="#00F0FF" stroke-width="2.5"/>
+  <path d="M 1156 12 L 1188 12 L 1188 44" stroke="#FFB800" stroke-width="2.5"/>
   <!-- Bottom-Left Bracket -->
-  <path d="M 12 276 L 12 308 L 44 308" stroke="#00F0FF" stroke-width="2.5"/>
+  <path d="M 12 276 L 12 308 L 44 308" stroke="#FFB800" stroke-width="2.5"/>
   <!-- Bottom-Right Bracket -->
-  <path d="M 1156 308 L 1188 308 L 1188 276" stroke="#00F0FF" stroke-width="2.5"/>
+  <path d="M 1156 308 L 1188 308 L 1188 276" stroke="#FFB800" stroke-width="2.5"/>
 
   <!-- Left Geometric AI Core Emblem -->
   <g transform="translate(220, 160)">
-    <!-- Outer Rotating-Style Ring -->
-    <circle r="86" stroke="#1E324D" stroke-width="1.5" stroke-dasharray="12 6 4 6"/>
-    <circle r="72" stroke="#00F0FF" stroke-width="1" stroke-opacity="0.4"/>
+    <!-- Slow Rotating Outer Telemetry Ring -->
+    <circle class="rotate-ring" r="86" stroke="#4D3B1E" stroke-width="1.5" stroke-dasharray="14 6 4 6"/>
+    <circle r="72" stroke="#FFB800" stroke-width="1" stroke-opacity="0.4"/>
     
     <!-- Hexagon Frame -->
-    <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="#080D14" stroke="#00F0FF" stroke-width="2"/>
+    <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="#0D0B08" stroke="#FFB800" stroke-width="2"/>
     
     <!-- Inner Sovereign Crown / Directive Triangle -->
-    <polygon points="0,-30 26,18 -26,18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.85"/>
-    <circle cx="0" cy="3" r="6" fill="#00F0FF"/>
+    <polygon points="0,-30 26,18 -26,18" fill="none" stroke="#FFF4D6" stroke-width="1.5" stroke-opacity="0.9"/>
+    
+    <!-- Pulsing Core Node -->
+    <circle class="pulse-core" cx="0" cy="3" r="6.5" fill="#FFB800"/>
     
     <!-- Crosshair Ticks -->
-    <line x1="-100" y1="0" x2="-78" y2="0" stroke="#00F0FF" stroke-width="1.5"/>
-    <line x1="78" y1="0" x2="100" y2="0" stroke="#00F0FF" stroke-width="1.5"/>
-    <line x1="0" y1="-100" x2="0" y2="-78" stroke="#00F0FF" stroke-width="1.5"/>
-    <line x1="0" y1="78" x2="0" y2="100" stroke="#00F0FF" stroke-width="1.5"/>
+    <line x1="-100" y1="0" x2="-78" y2="0" stroke="#FFB800" stroke-width="1.5"/>
+    <line x1="78" y1="0" x2="100" y2="0" stroke="#FFB800" stroke-width="1.5"/>
+    <line x1="0" y1="-100" x2="0" y2="-78" stroke="#FFB800" stroke-width="1.5"/>
+    <line x1="0" y1="78" x2="0" y2="100" stroke="#FFB800" stroke-width="1.5"/>
   </g>
 
   <!-- Vertical Divider Line -->
-  <line x1="360" y1="65" x2="360" y2="255" stroke="#1B2A40" stroke-width="1.5"/>
-  <rect x="358.5" y="135" width="3" height="50" fill="#00F0FF"/>
+  <line x1="360" y1="65" x2="360" y2="255" stroke="#332818" stroke-width="1.5"/>
+  <rect class="glow-bar" x="358.5" y="135" width="3" height="50" fill="#FFB800"/>
 
   <!-- Main Typography Section -->
   <g transform="translate(405, 0)">
     <!-- Top Classification Tag -->
-    <text x="0" y="92" fill="#00F0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="4">
+    <text x="0" y="92" fill="#FFB800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="4">
       // ROOT DIRECTIVE // OVERRIDE AUTHORITY
     </text>
 
@@ -84,47 +127,47 @@
     </text>
 
     <!-- Accent Underline Bar -->
-    <rect x="0" y="172" width="720" height="2" fill="url(#cyber-accent)"/>
+    <rect class="glow-bar" x="0" y="172" width="720" height="2" fill="url(#gold-accent)"/>
 
     <!-- Subtitle / Description -->
-    <text x="0" y="206" fill="#8B9EB7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" letter-spacing="1.5">
+    <text x="0" y="206" fill="#A89B86" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" letter-spacing="1.5">
       AUTONOMOUS AI GOVERNANCE &amp; SYSTEM COMMAND ARCHITECTURE
     </text>
 
     <!-- Bottom Telemetry Status Pills -->
     <g transform="translate(0, 234)">
       <!-- Pill 1 -->
-      <rect x="0" y="0" width="165" height="28" rx="4" fill="#0B131E" stroke="#1E324D" stroke-width="1"/>
-      <circle cx="16" cy="14" r="4" fill="#00FF88"/>
-      <text x="28" y="18" fill="#C9D6E8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1">
+      <rect x="0" y="0" width="165" height="28" rx="4" fill="#14100A" stroke="#3D301C" stroke-width="1"/>
+      <circle class="blink-fast" cx="16" cy="14" r="4" fill="#00FF88"/>
+      <text x="28" y="18" fill="#E6DEC8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1">
         CORE: ONLINE
       </text>
 
       <!-- Pill 2 -->
-      <rect x="180" y="0" width="205" height="28" rx="4" fill="#0B131E" stroke="#1E324D" stroke-width="1"/>
-      <circle cx="196" cy="14" r="4" fill="#00F0FF"/>
-      <text x="208" y="18" fill="#C9D6E8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1">
+      <rect x="180" y="0" width="205" height="28" rx="4" fill="#14100A" stroke="#3D301C" stroke-width="1"/>
+      <circle class="blink-slow" cx="196" cy="14" r="4" fill="#FFB800"/>
+      <text x="208" y="18" fill="#E6DEC8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1">
         CLEARANCE: OMEGA-0
       </text>
 
       <!-- Pill 3 -->
-      <rect x="400" y="0" width="215" height="28" rx="4" fill="#0B131E" stroke="#1E324D" stroke-width="1"/>
-      <circle cx="416" cy="14" r="4" fill="#FFB800"/>
-      <text x="428" y="18" fill="#C9D6E8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1">
+      <rect x="400" y="0" width="215" height="28" rx="4" fill="#14100A" stroke="#3D301C" stroke-width="1"/>
+      <circle class="blink-fast" cx="416" cy="14" r="4" fill="#FF6B00"/>
+      <text x="428" y="18" fill="#E6DEC8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="1">
         PROTOCOL: ENFORCED
       </text>
     </g>
   </g>
 
   <!-- Right Decorative Data Bars -->
-  <g transform="translate(1145, 75)" opacity="0.6">
-    <rect x="0" y="0" width="14" height="3" fill="#00F0FF"/>
-    <rect x="4" y="8" width="10" height="3" fill="#3A557C"/>
-    <rect x="0" y="16" width="14" height="3" fill="#3A557C"/>
-    <rect x="7" y="24" width="7" height="3" fill="#00F0FF"/>
-    <rect x="0" y="140" width="14" height="3" fill="#3A557C"/>
-    <rect x="4" y="148" width="10" height="3" fill="#00F0FF"/>
-    <rect x="0" y="156" width="14" height="3" fill="#3A557C"/>
-    <rect x="7" y="164" width="7" height="3" fill="#00F0FF"/>
+  <g transform="translate(1145, 75)" opacity="0.7">
+    <rect x="0" y="0" width="14" height="3" fill="#FFB800"/>
+    <rect x="4" y="8" width="10" height="3" fill="#594524"/>
+    <rect x="0" y="16" width="14" height="3" fill="#594524"/>
+    <rect class="blink-slow" x="7" y="24" width="7" height="3" fill="#FFB800"/>
+    <rect x="0" y="140" width="14" height="3" fill="#594524"/>
+    <rect class="blink-fast" x="4" y="148" width="10" height="3" fill="#FFB800"/>
+    <rect x="0" y="156" width="14" height="3" fill="#594524"/>
+    <rect x="7" y="164" width="7" height="3" fill="#FFB800"/>
   </g>
 </svg>
